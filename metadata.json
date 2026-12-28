@@ -1,0 +1,6 @@
+{
+  "name": "PENALARAN MATEMATIKA GACOR MISTER JONAS 3",
+  "description": "Platform latihan dan try out Penalaran Matematika SNBT 2027 berbasis HOTS dengan stimulus lengkap, pembahasan mendalam, narator bilingual, dan estimasi skor IRT simulasi 200-800.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

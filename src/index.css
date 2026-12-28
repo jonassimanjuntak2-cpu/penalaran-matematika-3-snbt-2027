@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ink: #0b1f3a;
+  --color-cobalt: #0267c1;
+  --color-navy: #034078;
+  --color-tosca: #0d9488;
+  --color-tosca-bright: #14b8a6;
+  --color-canvas: #f4f8fc;
+  --color-surface: #ffffff;
+  --color-line: #d6e4f2;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Blueprint subtle coordinate background */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(2, 103, 193, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 103, 193, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.blueprint-grid-cover {
+  background-image:
+    linear-gradient(to right, rgba(2, 103, 193, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 103, 193, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Mechanical glowing animated outline for question boxes (compositor-only, ultra-lightweight) */
+@keyframes mechWaveSlide {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(200%, 0, 0);
+  }
+}
+
+.mech-glow-box {
+  position: relative;
+  border-radius: 16px;
+  padding: 2px;
+  overflow: hidden;
+  background: linear-gradient(
+    125deg,
+    #0267c1 0%,
+    #14b8a6 28%,
+    #38bdf8 52%,
+    #6366f1 76%,
+    #0d9488 100%
+  );
+  box-shadow: 0 8px 24px -14px rgba(2, 103, 193, 0.25);
+}
+
+.mech-glow-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.85) 50%,
+    transparent 100%
+  );
+  animation: mechWaveSlide 4.5s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mech-glow-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: 14px;
+  background-color: #ffffff;
+}
+
+.mech-glow-subtle {
+  position: relative;
+  border-radius: 14px;
+  padding: 1.5px;
+  background: linear-gradient(120deg, #0267c1, #14b8a6, #38bdf8, #0267c1);
+  background-size: 260% 260%;
+  animation: mechPulseShift 10s ease infinite;
+}
+
+.mech-glow-subtle-inner {
+  border-radius: 12.5px;
+  background: #ffffff;
+}
+
+/* Soft floating cover accents */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Math variable styling */
+.math-var {
+  font-family: "Times New Roman", Cambria, Georgia, serif;
+  font-style: italic;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mech-glow-box,
+  .mech-glow-box::before,
+  .mech-glow-subtle,
+  .float-slow {
+    animation: none !important;
+  }
+}
